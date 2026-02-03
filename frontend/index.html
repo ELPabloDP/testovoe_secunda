@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizations API - Playground</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Organizations API Playground</h1>
+            <p class="subtitle">Тестирование REST API для справочника организаций</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Левая панель - фильтры и поиск -->
+            <aside class="sidebar">
+                <div class="card">
+                    <h3>Поиск и фильтры</h3>
+                    
+                    <div class="form-group">
+                        <label>Поиск по названию</label>
+                        <input type="text" id="searchName" placeholder="Введите название...">
+                        <button onclick="searchByName()">Найти</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Вид деятельности</label>
+                        <select id="activitySelect">
+                            <option value="">Загрузка...</option>
+                        </select>
+                        <button onclick="searchByActivity()">Применить</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Здание</label>
+                        <select id="buildingSelect">
+                            <option value="">Загрузка...</option>
+                        </select>
+                        <button onclick="searchByBuilding()">Применить</button>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="form-group">
+                        <h4>Геопоиск (радиус)</h4>
+                        <input type="number" id="geoLat" placeholder="Широта" step="0.0001" value="55.7558">
+                        <input type="number" id="geoLon" placeholder="Долгота" step="0.0001" value="37.6173">
+                        <input type="number" id="geoRadius" placeholder="Радиус (м)" value="5000">
+                        <button onclick="searchByRadius()">Найти в радиусе</button>
+                    </div>
+
+                    <button class="btn-secondary" onclick="loadAllOrganizations()">Показать все</button>
+                </div>
+
+                <div class="card stats">
+                    <h4>Статистика</h4>
+                    <div id="stats">
+                        <p>Организаций: <span id="orgCount">-</span></p>
+                        <p>Зданий: <span id="buildingCount">-</span></p>
+                        <p>Видов деятельности: <span id="activityCount">-</span></p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Правая панель - результаты -->
+            <main class="content">
+                <div class="card">
+                    <div class="content-header">
+                        <h3>Результаты</h3>
+                        <span class="badge" id="resultCount">0</span>
+                    </div>
+                    
+                    <div id="loading" class="loading">Загрузка...</div>
+                    <div id="error" class="error" style="display: none;"></div>
+                    
+                    <div id="results" class="results-grid"></div>
+                </div>
+
+                <!-- Дерево деятельностей -->
+                <div class="card">
+                    <h3>Дерево видов деятельности</h3>
+                    <div id="activityTree" class="tree"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
